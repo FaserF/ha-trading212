@@ -1,11 +1,13 @@
 # Trading 212 (for Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-trading212.svg?style=flat-square)](https://github.com/FaserF/ha-trading212/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-trading212/latest/trading212.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-trading212/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-trading212.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trading212)
 [![CI Orchestrator](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A secure, production-grade Home Assistant integration for [Trading 212](https://www.trading212.com/). Monitor your trading portfolio, cash, pies, open positions, daily gains/losses, dividends, and pending orders directly within Home Assistant.
 
@@ -71,15 +73,16 @@ If you are migrating from [Smart-Home-Assistant-UK/homeassistant-trading212](htt
 
 1. **Zero Reconfiguration Needed**: This integration retains the identical configuration domain (`trading212`), preserving your existing config entries, unique entity IDs, and dashboard cards.
 2. **Automatic Schema Upgrade**: An internal migration runner (`async_migrate_entry`) seamlessly upgrades entry configuration from Version 1 to Version 2.
-3. **Drop-in Replacement**: Simply update via HACS or replace the files in `custom_components/trading212/` and restart Home Assistant.
+3. **Drop-in Replacement**: Simply update via Home Assistant Marketplace (fka HACS) or replace the files in `custom_components/trading212/` and restart Home Assistant.
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Method 1: Via HACS (Recommended)
+### Method 1: Via Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** in your Home Assistant instance.
+1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2. Click on the three dots in the top right corner and select **Custom repositories**.
 3. Enter `https://github.com/FaserF/ha-trading212`, select **Integration** as the category, and click **Add**.
 4. Search for **Trading 212**, click **Download**, and restart Home Assistant.
@@ -94,6 +97,7 @@ If you are migrating from [Smart-Home-Assistant-UK/homeassistant-trading212](htt
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

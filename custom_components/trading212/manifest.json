@@ -1,6 +1,9 @@
 {
   "domain": "trading212",
   "name": "Trading 212",
+  "categories": [
+    "finance"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -13,7 +16,7 @@
   "loggers": [
     "trading212"
   ],
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "0.1.0",
-  "quality_scale": "platinum"
+  "version": "0.1.0"
 }

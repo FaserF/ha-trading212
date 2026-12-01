@@ -18,7 +18,7 @@ from homeassistant.const import PERCENTAGE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.device_registry import ChildDeviceInfo, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -560,16 +560,19 @@ class Trading212PositionSensor(CoordinatorEntity[Trading212Coordinator], SensorE
         )
 
         # Attach position sensors to their dedicated equity sub-device
-        pos_dev_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{coordinator.config_entry.entry_id}_{slug}")},
-            name=f"{pos_name} ({pos.ticker if pos else slug})",
-            manufacturer="Trading 212",
-            model="Equity Position",
-            configuration_url=config_url,
-        )
-        if (via_id := _get_account_device_id(coordinator, config_url)) is not None:
-            pos_dev_info["via_device_id"] = via_id
-        self._attr_device_info = pos_dev_info
+        pos_identifiers = {(DOMAIN, f"{coordinator.config_entry.entry_id}_{slug}")}
+        pos_title = f"{pos_name} ({pos.ticker if pos else slug})"
+        if (parent_id := _get_account_device_id(coordinator, config_url)) is not None:
+            self._attr_device_info = ChildDeviceInfo(
+                identifiers=pos_identifiers,
+                name=pos_title,
+                parent_device_id=parent_id,
+            )
+        else:
+            self._attr_device_info = DeviceInfo(
+                identifiers=pos_identifiers,
+                name=pos_title,
+            )
 
     @property
     def suggested_object_id(self) -> str | None:
@@ -662,16 +665,19 @@ class Trading212PieSensor(CoordinatorEntity[Trading212Coordinator], SensorEntity
             else "https://demo.trading212.com/"
         )
 
-        pie_dev_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{coordinator.config_entry.entry_id}_{slug}")},
-            name=f"Pie: {pie_name}",
-            manufacturer="Trading 212",
-            model="Investment Pie",
-            configuration_url=config_url,
-        )
-        if (via_id := _get_account_device_id(coordinator, config_url)) is not None:
-            pie_dev_info["via_device_id"] = via_id
-        self._attr_device_info = pie_dev_info
+        pie_identifiers = {(DOMAIN, f"{coordinator.config_entry.entry_id}_{slug}")}
+        pie_title = f"Pie: {pie_name}"
+        if (parent_id := _get_account_device_id(coordinator, config_url)) is not None:
+            self._attr_device_info = ChildDeviceInfo(
+                identifiers=pie_identifiers,
+                name=pie_title,
+                parent_device_id=parent_id,
+            )
+        else:
+            self._attr_device_info = DeviceInfo(
+                identifiers=pie_identifiers,
+                name=pie_title,
+            )
 
     @property
     def suggested_object_id(self) -> str | None:
