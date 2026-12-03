@@ -79,12 +79,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     coordinator = Trading212Coordinator(hass, client, poll_interval, entry, permissions)
 
-    try:
-        await coordinator.async_config_entry_first_refresh()
-    except Exception:
-        await session.close()
-        raise
-
     hass.data[DOMAIN][entry.entry_id] = {
         DATA_COORDINATOR: coordinator,
         DATA_CLIENT: client,
@@ -93,6 +87,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
     # Register services on first entry
     if (
