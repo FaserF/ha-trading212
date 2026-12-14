@@ -17,7 +17,7 @@
 [![CI Orchestrator](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml)
 <!-- ha-marketplace:exclude-end -->
 
-A secure, production-grade Home Assistant integration for [Trading 212](https://www.trading212.com/). Monitor your trading portfolio, cash, pies, open positions, daily gains/losses, dividends, and pending orders directly within Home Assistant.
+A Home Assistant integration for [Trading 212](https://www.trading212.com/). Monitor your trading portfolio, cash, pies, open positions, daily gains/losses, dividends, and pending orders directly within Home Assistant.
 
 ---
 
@@ -80,7 +80,7 @@ The integration dynamically checks your key and only registers entities that hav
 If you are migrating from [Smart-Home-Assistant-UK/homeassistant-trading212](https://github.com/Smart-Home-Assistant-UK/homeassistant-trading212):
 
 1. **Zero Reconfiguration Needed**: This integration retains the identical configuration domain (`trading212`), preserving your existing config entries, unique entity IDs, and dashboard cards.
-2. **Automatic Schema Upgrade**: An internal migration runner (`async_migrate_entry`) seamlessly upgrades entry configuration from Version 1 to Version 2.
+2. **Automatic Schema Upgrade**: An internal migration runner (`async_migrate_entry`) upgrades entry configuration from Version 1 to Version 2.
 3. **Drop-in Replacement**: Simply update via Home Assistant Marketplace (fka HACS) or replace the files in `custom_components/trading212/` and restart Home Assistant.
 
 ---
