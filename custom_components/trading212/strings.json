@@ -102,5 +102,11 @@
         "name": "Cancel All Orders"
       }
     }
+  },
+  "issues": {
+    "deprecated_integration": {
+      "title": "Trading 212 integration is deprecated",
+      "description": "This integration is no longer maintained and has been consolidated into Finance & Banking Hub (FaserF/ha-finance-hub). Your data is migrated automatically — please remove this legacy integration once Finance & Banking Hub is active."
+    }
   }
 }

@@ -1,3 +1,11 @@
+> [!CAUTION]
+> # ⚠️ DEPRECATED — Merged into [FaserF/ha-finance-hub](https://github.com/FaserF/ha-finance-hub)
+>
+> This standalone integration has been consolidated into **[FaserF/ha-finance-hub](https://github.com/FaserF/ha-finance-hub)** (`finance_hub` / **Finance & Banking Hub**).
+> Existing entries are **automatically migrated** on startup when `ha-finance-hub` is installed. Please install `FaserF/ha-finance-hub` via HACS and do not open new issues here.
+
+---
+
 # Trading 212 (for Home Assistant)
 
 <!-- ha-marketplace:exclude-start -->
@@ -52,7 +60,7 @@ A secure, production-grade Home Assistant integration for [Trading 212](https://
 
 ## 🔐 API Scopes & Permissions
 
-When generating an API key in the Trading 212 mobile or web app under **Settings → API (Beta)**, you can select which permissions to grant. 
+When generating an API key in the Trading 212 mobile or web app under **Settings → API (Beta)**, you can select which permissions to grant.
 
 The integration dynamically checks your key and only registers entities that have corresponding permissions:
 
@@ -73,15 +81,16 @@ If you are migrating from [Smart-Home-Assistant-UK/homeassistant-trading212](htt
 
 1. **Zero Reconfiguration Needed**: This integration retains the identical configuration domain (`trading212`), preserving your existing config entries, unique entity IDs, and dashboard cards.
 2. **Automatic Schema Upgrade**: An internal migration runner (`async_migrate_entry`) seamlessly upgrades entry configuration from Version 1 to Version 2.
-3. **Drop-in Replacement**: Simply update via HACS or replace the files in `custom_components/trading212/` and restart Home Assistant.
+3. **Drop-in Replacement**: Simply update via Home Assistant Marketplace (fka HACS) or replace the files in `custom_components/trading212/` and restart Home Assistant.
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Method 1: Via HACS (Recommended)
+### Method 1: Via Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** in your Home Assistant instance.
+1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2. Click on the three dots in the top right corner and select **Custom repositories**.
 3. Enter `https://github.com/FaserF/ha-trading212`, select **Integration** as the category, and click **Add**.
 4. Search for **Trading 212**, click **Download**, and restart Home Assistant.
@@ -90,12 +99,15 @@ If you are migrating from [Smart-Home-Assistant-UK/homeassistant-trading212](htt
 
 1. Download the latest `trading212.zip` release from the [Releases](https://github.com/FaserF/ha-trading212/releases) page.
 2. Extract the archive into your Home Assistant directory:
+
    ```text
    config/custom_components/trading212/
    ```
+
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 
@@ -126,7 +138,9 @@ You can adjust settings at any time via **Settings → Devices & Services → Tr
 ## 🧱 Services
 
 ### `trading212.cancel_order`
+
 Cancels a specific open order by its order ID.
+
 ```yaml
 service: trading212.cancel_order
 data:
@@ -134,7 +148,9 @@ data:
 ```
 
 ### `trading212.cancel_all_orders`
+
 Cancels all currently open and pending orders for the account.
+
 ```yaml
 service: trading212.cancel_all_orders
 ```
@@ -144,6 +160,7 @@ service: trading212.cancel_all_orders
 ## 📊 Entities & Sensors
 
 ### 📈 Account Sensors
+
 | Entity | Type | Description |
 |---|---|---|
 | `sensor.trading212_total_value` | Monetary | Total portfolio valuation (cash + investments) |
@@ -165,6 +182,7 @@ service: trading212.cancel_all_orders
 | `sensor.trading212_last_updated` | Timestamp | Time of the most recent API poll |
 
 ### 🚦 Binary Sensors
+
 | Entity | Description |
 |---|---|
 | `binary_sensor.trading212_has_active_orders` | `on` if active orders count > 0 |
@@ -172,6 +190,7 @@ service: trading212.cancel_all_orders
 | `binary_sensor.trading212_profitable_today` | `on` if daily gain/loss >= 0 |
 
 ### 🔘 Buttons
+
 | Entity | Description |
 |---|---|
 | `button.trading212_cancel_all_orders` | Cancels all pending orders |

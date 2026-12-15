@@ -102,5 +102,11 @@
         "name": "Alle Aufträge abbrechen"
       }
     }
+  },
+  "issues": {
+    "deprecated_integration": {
+      "title": "Trading 212-Integration ist veraltet (Deprecated)",
+      "description": "Diese Integration wird nicht mehr weiterentwickelt und wurde in Finance & Banking Hub (FaserF/ha-finance-hub) integriert. Deine Daten werden automatisch migriert — bitte entferne diese alte Integration, sobald Finance & Banking Hub aktiv ist."
+    }
   }
 }
