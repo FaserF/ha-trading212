@@ -11,7 +11,11 @@ from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers.storage import Store
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 
 from .api.exceptions import (
@@ -296,7 +300,7 @@ class Trading212Coordinator(DataUpdateCoordinator[CoordinatorData]):
                     return self.data
                 raise UpdateFailed(f"Rate limited by Trading 212: {err}") from err
             except APIConnectionError as err:
-                raise UpdateFailed(f"Cannot connect to Trading 212: {err}") from err
+                raise UpdateFailedUnreachable(f"Cannot connect to Trading 212: {err}") from err
 
         # 3. Fetch Positions
         positions_raw: list[dict[str, Any]] = []

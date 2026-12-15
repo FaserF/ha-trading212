@@ -1,11 +1,13 @@
 # Trading 212 (for Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-trading212.svg?style=flat-square)](https://github.com/FaserF/ha-trading212/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-trading212/latest/trading212.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-trading212/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-trading212.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trading212)
 [![CI Orchestrator](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-trading212/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A secure, production-grade Home Assistant integration for [Trading 212](https://www.trading212.com/). Monitor your trading portfolio, cash, pies, open positions, daily gains/losses, dividends, and pending orders directly within Home Assistant.
 

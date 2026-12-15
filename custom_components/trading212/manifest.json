@@ -1,10 +1,16 @@
 {
   "domain": "trading212",
   "name": "Trading 212",
+  "categories": [
+    "finance"
+  ],
   "codeowners": [
     "@FaserF"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [],
   "documentation": "https://github.com/FaserF/ha-trading212",
   "integration_type": "service",
@@ -13,9 +19,9 @@
   "loggers": [
     "trading212"
   ],
+  "quality_scale": "platinum",
   "requirements": [
     "aiohttp==3.14.5"
   ],
-  "version": "0.1.0",
-  "quality_scale": "platinum"
+  "version": "0.1.0"
 }
